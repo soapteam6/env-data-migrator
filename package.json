@@ -1,0 +1,15 @@
+{
+  "name": "environment-data-migrator",
+  "version": "1.0.0",
+  "description": "Map and migrate table data between two Microsoft Dataverse (Power Platform) environments.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "demo": "node test/demo.js",
+    "test": "node test/run-tests.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

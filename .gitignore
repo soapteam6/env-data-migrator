@@ -1,0 +1,7 @@
+# Run logs and saved plans contain real environment IDs and record data
+logs/
+plans/
+
+node_modules/
+.env
+.env.*

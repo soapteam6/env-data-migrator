@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Environment Data Migrator</title>
+<link rel="stylesheet" href="styles.css">
+<script>window.MIGRATOR_TOKEN = '__TOKEN__';</script>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Environment Data Migrator</h1>
+    <p class="sub" id="account">Checking sign-in…</p>
+  </div>
+  <div class="plan-bar">
+    <input id="plan-name" placeholder="Plan name" aria-label="Plan name">
+    <button id="plan-save">Save plan</button>
+    <select id="plan-load" aria-label="Open a saved plan"><option value="">Open plan…</option></select>
+    <button id="plan-new" class="quiet">New</button>
+  </div>
+</header>
+
+<main>
+  <section class="step">
+    <h2><span class="n">1</span>Environments</h2>
+    <div class="envs">
+      <div class="env" data-side="source">
+        <h3>Source <span class="hint">read from</span></h3>
+        <label>Environment ID<input class="env-id" list="envlist" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" spellcheck="false"></label>
+        <label>Tenant <span class="hint">only if it is not your default</span><input class="tenant" placeholder="Tenant ID or domain" spellcheck="false"></label>
+        <button class="connect primary">Connect</button>
+        <div class="env-status" aria-live="polite"></div>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="env" data-side="dest">
+        <h3>Destination <span class="hint">written to</span></h3>
+        <label>Environment ID<input class="env-id" list="envlist" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" spellcheck="false"></label>
+        <label>Tenant <span class="hint">only if it is not your default</span><input class="tenant" placeholder="Tenant ID or domain" spellcheck="false"></label>
+        <button class="connect primary">Connect</button>
+        <div class="env-status" aria-live="polite"></div>
+      </div>
+    </div>
+    <datalist id="envlist"></datalist>
+  </section>
+
+  <section class="step" id="step-tables">
+    <h2><span class="n">2</span>Tables</h2>
+    <div class="add-table">
+      <label>Source table<input id="add-src" list="dl-src-tables" placeholder="Connect the source first" spellcheck="false"></label>
+      <div class="arrow" aria-hidden="true">→</div>
+      <label>Destination table<input id="add-dst" list="dl-dst-tables" placeholder="Connect the destination first" spellcheck="false"></label>
+      <button id="add-table" class="primary">Add mapping</button>
+    </div>
+    <datalist id="dl-src-tables"></datalist>
+    <datalist id="dl-dst-tables"></datalist>
+    <p class="hint">Tables run top to bottom. Put a table above the tables that look up to it where you can; links that cannot be made yet are filled in at the end of the run.</p>
+    <div id="table-list" class="table-list"></div>
+  </section>
+
+  <section class="step" id="step-columns">
+    <h2><span class="n">3</span>Columns</h2>
+    <div id="editor"><p class="empty">Add a table mapping to start mapping columns.</p></div>
+    <datalist id="dl-dest-cols"></datalist>
+  </section>
+
+  <section class="step" id="step-run">
+    <h2><span class="n">4</span>Check and run</h2>
+    <div class="run-bar">
+      <label>Rows to check per table<input id="sample" type="number" min="1" value="200"></label>
+      <label>Parallel writes<input id="concurrency" type="number" min="1" max="16" value="4"></label>
+      <label class="check"><input id="bypass" type="checkbox"> Skip custom plug-ins and flows <span class="hint">needs the bypass privilege</span></label>
+      <span class="spacer"></span>
+      <button id="run-check">Check with real data</button>
+      <button id="run-go" class="primary">Run migration</button>
+      <button id="run-cancel" class="danger" hidden>Stop</button>
+    </div>
+    <p class="hint">The check reads source rows and converts them exactly as a real run would, but writes nothing to the destination.</p>
+    <div id="results"></div>
+  </section>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
